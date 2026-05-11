@@ -1,110 +1,449 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Webpage Title (will show on tab) -->
-    <title>Professional Portfolio</title>
-    <style>
-        /* Basic styling for the page */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        header {
-            background: #333;
-            color: #fff;
-            padding: 1rem 0;
-            text-align: center;
-        }
-        nav {
-            margin: 1rem 0;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin: 0 1rem;
-        }
-        section {
-            padding: 2rem;
-            border-bottom: 1px solid #ddd;
-        }
-        footer {
-            text-align: center;
-            padding: 1rem;
-            background: #333;
-            color: #fff;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Vivyen Le | Digital Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #fffafc, #fdf7ff);
+      color: #444;
+      line-height: 1.7;
+    }
+
+    /* Header */
+
+    header {
+      background: linear-gradient(135deg, #f8d7e8, #dfe9ff);
+      padding: 5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      color: #5b4b63;
+      margin-bottom: 0.7rem;
+    }
+
+    header p {
+      color: #6f6075;
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    /* Navigation */
+
+    nav {
+      margin-top: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #5b5b7a;
+      margin: 0 1rem;
+      font-weight: 500;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #d97ea8;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: #d97ea8;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Sections */
+
+    section {
+      background: white;
+      max-width: 950px;
+      margin: 2rem auto;
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      color: #c77da6;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.4rem;
+    }
+
+    li {
+      margin-bottom: 0.8rem;
+    }
+
+    /* Tags */
+
+    .tag {
+      display: inline-block;
+      background: #fde4ef;
+      color: #b85d86;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      margin: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    .tag:hover {
+      transform: scale(1.05);
+      background: #f8d7e8;
+    }
+
+    /* Buttons */
+
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.9rem 1.7rem;
+      background: linear-gradient(135deg, #e8d7ff, #ffdbea);
+      color: #5b4b63;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    /* Moodboard Grid */
+
+    .moodboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .mood-card {
+      background: linear-gradient(135deg, #fdebf3, #eef1ff);
+      border-radius: 20px;
+      padding: 2rem 1rem;
+      text-align: center;
+      font-weight: 500;
+      color: #6f6075;
+      transition: 0.3s ease;
+      min-height: 120px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mood-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    /* Links */
+
+    a {
+      color: #8c7ae6;
+    }
+
+    a:hover {
+      color: #c77da6;
+    }
+
+    /* Footer */
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #f8d7e8;
+      color: #555;
+      margin-top: 3rem;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+
+      header h1 {
+        font-size: 2.7rem;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 0.5rem;
+      }
+
+      section {
+        margin: 1rem;
+        padding: 1.8rem;
+      }
+    }
+
+  </style>
+
 </head>
+
 <body>
-    <!-- Header Section -->
-    <header>
-        <h1>Welcome to My Portfolio</h1>
-        <nav>
-            <a href="#about">About Me</a>
-            <a href="#projects">Projects</a>
-            <a href="#credentials">Credentials</a>
-            <a href="#contact">Contact Info</a>
-        </nav>
-    </header>
 
-    <!-- About Me Section -->
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            <!-- Add a brief introduction about yourself here -->
-            Hello! My name is [Your Name]. I am passionate about [your interests or profession]. 
-            Welcome to my portfolio website!
-        </p>
-    </section>
+  <!-- Header -->
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2>Projects</h2>
-        <p>
-            <!-- Add a list or description of your projects here -->
-            Here are some of the projects I have worked on:
-        </p>
-        <ul>
-            <li>Project 1: [Brief description] <a href="[link to project repository]" target="_blank">[Project repository]</a></li>
-            <li>Project 2: [Brief description] <a href="[link to project repository]" target="_blank">[Project repository]</a></li>
-        </ul>
-    </section>
+  <header>
 
-    <!-- Credentials Section -->
-    <section id="credentials">
-        <h2>Credentials</h2>
-        <p>
-            <!-- Add your credentials, certifications, or achievements here -->
-            I have earned the following certifications and achievements:
-        </p>
-        <ul>
-            <li>Certification 1: [Details]</li>
-            <li>Certification 2: [Details]</li>
-            <li>Certification 3: [Details]</li>
-            <!-- Add images of your certification digital badges -->
-        </ul>
-    </section>
+    <h1>Vivyen Le ✨</h1>
 
-    <!-- Contact Info Section -->
-    <section id="contact">
-        <h2>Contact Info</h2>
-        <p>
-            <!-- Add your contact information here -->
-            Feel free to reach out to me:
-        </p>
-        <ul>
-            <li>Email: [your-email@example.com]</li>
-            <li>LinkedIn: <a href="[your-linkedin-profile]" target="_blank">[Your LinkedIn]</a></li>
-        </ul>
-    </section>
+    <p>
+      High School Student • Business • Law • Finance • Fashion
+    </p>
 
-    <!-- Footer Section -->
-    <footer>
-        <p>&copy; 2025 [Your Name]. All rights reserved.</p>
-    </footer>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#experience">Experience</a>
+      <a href="#working">Working On</a>
+      <a href="#moodboard">Moodboard</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </header>
+
+  <!-- About -->
+
+  <section id="about">
+
+    <h2>About Me 💌</h2>
+
+    <p>
+      Hi! My name is Vivyen Le and I am a high school student passionate about
+      business, law, finance, and fashion. I enjoy combining creativity with
+      leadership and entrepreneurship while exploring future career paths in
+      both the corporate and fashion industries.
+    </p>
+
+    <p>
+      I am especially interested in building real-world experience through
+      internships, leadership positions, and creative projects that challenge
+      me to grow professionally and personally.
+    </p>
+
+    <div class="tag">Entrepreneurship</div>
+    <div class="tag">Fashion</div>
+    <div class="tag">Finance</div>
+    <div class="tag">Law</div>
+    <div class="tag">Leadership</div>
+
+  </section>
+
+  <!-- Leadership -->
+
+  <section id="leadership">
+
+    <h2>Leadership & Activities 🌸</h2>
+
+    <ul>
+
+      <li>
+        <strong>Community Service Club</strong> — Spirit Commissioner
+      </li>
+
+      <li>
+        <strong>Key Club</strong> — Treasury Group Member
+      </li>
+
+      <li>
+        <strong>Link Crew</strong> — Student Leader
+      </li>
+
+      <li>
+        <strong>Surfrider Club</strong> — Treasurer
+      </li>
+
+    </ul>
+
+  </section>
+
+  <!-- Experience -->
+
+  <section id="experience">
+
+    <h2>Experience 💼</h2>
+
+    <ul>
+
+      <li>
+        <strong>Real Estate Internship</strong><br>
+        Gaining hands-on experience in communication, business operations,
+        organization, and professional development.
+      </li>
+
+      <br>
+
+      <li>
+        <strong>Fashion Brand Development</strong><br>
+        Currently in the process of building my own fashion brand and exploring
+        fashion entrepreneurship, branding, and creative direction.
+      </li>
+
+    </ul>
+
+  </section>
+
+  <!-- Working On -->
+
+  <section id="working">
+
+    <h2>Currently Working On ✨</h2>
+
+    <ul>
+
+      <li>
+        Developing concepts and designs for my future fashion brand
+      </li>
+
+      <li>
+        Expanding my knowledge of business, finance, and entrepreneurship
+      </li>
+
+      <li>
+        Building leadership experience through school organizations
+      </li>
+
+      <li>
+        Exploring opportunities in fashion marketing and branding
+      </li>
+
+    </ul>
+
+    <a class="button" href="#contact">
+      Connect With Me ♡
+    </a>
+
+  </section>
+
+  <!-- Moodboard -->
+
+  <section id="moodboard">
+
+    <h2>Fashion Moodboard 🎀</h2>
+
+    <p>
+      A collection of aesthetics, inspirations, and concepts that inspire my
+      creativity and future fashion projects.
+    </p>
+
+    <div class="moodboard">
+
+      <div class="mood-card">
+        Soft Luxury
+      </div>
+
+      <div class="mood-card">
+        Editorial Fashion
+      </div>
+
+      <div class="mood-card">
+        Streetwear + Minimalism
+      </div>
+
+      <div class="mood-card">
+        Feminine Pastels
+      </div>
+
+      <div class="mood-card">
+        Runway Inspiration
+      </div>
+
+      <div class="mood-card">
+        Business Chic
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact">
+
+    <h2>Contact 💌</h2>
+
+    <p>
+      Feel free to connect with me!
+    </p>
+
+    <ul>
+
+      <li>
+        Email:
+        <a href="mailto:levivi77708@gmail.com">
+          levivi77708@gmail.com
+        </a>
+      </li>
+
+      <li>
+        GitHub:
+        <a href="https://github.com/levivi77708" target="_blank">
+          github.com/levivi77708
+        </a>
+      </li>
+
+    </ul>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p>
+      © 2026 Vivyen Le ♡
+    </p>
+
+  </footer>
+
 </body>
 </html>
